@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>d-vsk — reminder</title>
-  <meta name="description" content="D-VSK reminder: GST due in 7 days — auto-fill & e-sign demo" />
+  <title>D-VSK — Reminder</title>
+  <meta name="description" content="D-VSK Reminder: GST Due in 7 Days — Auto-fill & E-sign Demo" />
 
   <style>
     :root{
@@ -125,17 +125,17 @@
 </head>
 <body>
   <header>
-    <h1>d-vsk — proactive compliance nudge</h1>
-    <p>live reminder • demo notification for ram’s furniture works</p>
+    <h1>D-VSK — Proactive Compliance Nudge</h1>
+    <p>Live Reminder • Demo Notification for Ram’s Furniture Works</p>
   </header>
 
   <main class="container">
     <div class="card">
       <div class="notif" id="notif">
-        <div class="tag">d-vsk</div>
+        <div class="tag">D-VSK</div>
         <div>
-          <div class="txt" style="font-weight:700">Reminder — gst return due in 7 days</div>
-          <div class="muted" style="margin-top:4px">Ram's Furniture Works — Tap to auto-fill & e-sign</div>
+          <div class="txt" style="font-weight:700">Reminder — GST Return Due in 7 Days</div>
+          <div class="muted" style="margin-top:4px">Ram's Furniture Works — Tap to Auto-fill & E-sign</div>
         </div>
       </div>
 
@@ -150,9 +150,9 @@
 
     <div class="card row">
       <div class="trust-score">
-        <div class="muted">trust score</div>
+        <div class="muted">Trust Score</div>
         <div class="big" id="trust">0</div>
-        <div class="trust-desc muted">Based on documents, timeliness & approval history</div>
+        <div class="trust-desc muted">Based on Documents, Timeliness & Approval History</div>
       </div>
 
       <div style="flex:1">
@@ -165,25 +165,24 @@
         <div class="tracking">
           <p><strong>Status:</strong> <span id="status-text">Under Review</span></p>
           <p><strong>Department:</strong> Municipal Corporation of Delhi — Trade License Division</p>
-          <p class="muted"><strong>Officer ID:</strong> 452 · <strong>Last updated:</strong> <span id="last-updated">12 Aug 2025, 10:30 AM</span></p>
+          <p class="muted"><strong>Officer ID:</strong> 452 · <strong>Last Updated:</strong> <span id="last-updated">12 Aug 2025, 10:30 AM</span></p>
 
           <div class="progress" aria-hidden="true">
             <div class="progress-bar" id="progress-bar">0% Complete</div>
           </div>
 
-          <p class="note">Estimated approval: <strong id="eta">5 days</strong></p>
+          <p class="note">Estimated Approval: <strong id="eta">5 Days</strong></p>
         </div>
       </div>
     </div>
 
     <div class="card">
       <h3 style="margin:0 0 8px 0;color:var(--blue)">Action</h3>
-      <p class="muted" style="margin:0 0 12px 0">Auto-fill the GST form and e-sign using D-VSK. This opens your D-VSK demo (prefilled example).</p>
+      <p class="muted" style="margin:0 0 12px 0">Auto-fill the GST Form and E-sign using D-VSK. This opens your D-VSK demo (prefilled example).</p>
 
       <div class="cta">
-        <!-- change the href below to your prototype link or a prefill link -->
-        <a class="btn" id="action-btn" href="https://jaskiratmiglani07.github.io/dvsk-demo/" target="_blank" rel="noopener">auto-fill & e-sign</a>
-        <a class="btn-ghost" href="#" id="view-track" onclick="alert('This demo page is illustrative. Visit the main portal for live tracking.')">view tracking</a>
+        <a class="btn" id="action-btn" href="https://jaskiratmiglani07.github.io/dvsk-demo/" target="_blank" rel="noopener">Auto-fill & E-sign</a>
+        <a class="btn-ghost" href="#" id="view-track" onclick="alert('This demo page is illustrative. Visit the main portal for live tracking.')">View Tracking</a>
       </div>
 
       <p class="note">Note: This demo is illustrative — in a live pilot, the link would open a secure pre-filled application in D-VSK using your account.</p>
@@ -192,11 +191,10 @@
   </main>
 
   <footer>
-    D-VSK • replacing queues with clicks — demo only
+    D-VSK • Replacing Queues with Clicks — Demo Only
   </footer>
 
   <script>
-    // animate trust score (0 -> 82)
     (function(){
       const target = 82;
       const el = document.getElementById('trust');
@@ -208,27 +206,23 @@
       }, 18);
     })();
 
-    // animate progress bar to 70%
     (function(){
       const bar = document.getElementById('progress-bar');
       const status = document.getElementById('status-text');
-      const eta = document.getElementById('eta');
       setTimeout(()=>{
         bar.style.width = '70%';
         bar.textContent = '70% Complete';
       }, 600);
 
-      // small staged updates to feel "live"
-      setTimeout(()=> { status.textContent = 'Under Review — Initial verification done.' }, 1200);
+      setTimeout(()=> { status.textContent = 'Under Review — Initial Verification Done.' }, 1200);
       setTimeout(()=> { document.getElementById('last-updated').textContent = new Date().toLocaleString(); }, 1500);
     })();
 
-    // optional: if user clicks action-btn, show a subtle animation then open link
-    document.getElementById('action-btn').addEventListener('click', function(e){
-      // we allow the click to open the link — but add a small visual cue (no delay)
+    document.getElementById('action-btn').addEventListener('click', function(){
       this.style.transform = 'translateY(1px)';
       setTimeout(()=> this.style.transform = '', 120);
     });
   </script>
 </body>
 </html>
+
