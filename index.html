@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>d-vsk — reminder</title>
+  <meta name="description" content="D-VSK reminder: GST due in 7 days — auto-fill & e-sign demo" />
+
+  <style>
+    :root{
+      --blue: #005A9C;
+      --white: #ffffff;
+      --muted: #657487;
+      --card-shadow: rgba(0,0,0,0.08);
+      --success: #1fa46a;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, #f6f9fc 0%, #ffffff 100%);
+      color:#0b2130;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    header{
+      background: var(--blue);
+      color: var(--white);
+      padding:18px 16px;
+      text-align:center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+    header h1{margin:0;font-size:20px;letter-spacing:0.2px}
+    header p{margin:4px 0 0;font-size:13px;opacity:0.95}
+
+    .container{
+      max-width:760px;
+      margin:18px auto;
+      padding:14px;
+    }
+
+    .card{
+      background:var(--white);
+      border-radius:12px;
+      padding:16px;
+      box-shadow: 0 6px 20px var(--card-shadow);
+      margin-bottom:16px;
+    }
+
+    .business-row{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .logo-circle{
+      width:64px;height:64px;border-radius:12px;background:linear-gradient(180deg,var(--blue),#003d72);
+      display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:20px;
+    }
+    .biz-meta h2{margin:0;font-size:18px;color:var(--blue)}
+    .biz-meta p{margin:6px 0 0;color:var(--muted);font-size:13px}
+
+    .row{
+      display:flex;gap:12px;align-items:center;flex-wrap:wrap;
+    }
+
+    .trust-score{
+      text-align:center;
+      padding:12px;
+      border-radius:10px;
+      flex:1;
+    }
+    .trust-score .big{font-size:36px;font-weight:700;color:var(--success)}
+    .trust-desc{margin-top:6px;color:var(--muted);font-size:13px}
+
+    .stamps{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+    .stamp{
+      border:2px solid var(--blue);padding:6px 10px;border-radius:8px;color:var(--blue);font-weight:600;font-size:13px;
+    }
+
+    .tracking {
+      margin-top:6px;
+    }
+    .tracking p{margin:6px 0;font-size:14px;color:#123a57}
+    .muted{color:var(--muted);font-size:13px}
+
+    .progress {
+      background:#eee;border-radius:10px;height:16px;overflow:hidden;margin-top:8px;
+    }
+    .progress-bar{
+      height:16px;background:var(--blue);width:0%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;
+      transition:width 1700ms ease;
+    }
+
+    .cta {
+      display:flex;
+      gap:10px;
+      align-items:center;
+      margin-top:12px;
+      flex-wrap:wrap;
+    }
+    .btn{
+      display:inline-block;padding:12px 16px;border-radius:10px;background:var(--blue);color:white;font-weight:700;text-decoration:none;
+      box-shadow:0 6px 18px rgba(0,90,156,0.18);
+    }
+    .btn-ghost{
+      padding:10px 14px;border-radius:10px;border:1px solid #e6eef7;background:white;color:var(--blue);font-weight:700;text-decoration:none;
+    }
+
+    .note{font-size:13px;color:var(--muted);margin-top:10px}
+
+    /* small lock-screen style notification preview */
+    .notif {
+      display:flex;gap:10px;align-items:center;border-radius:12px;padding:12px;background:linear-gradient(90deg,#f7fbff,#ffffff);
+      border:1px solid #e6f0fb;margin-bottom:12px;
+    }
+    .notif .tag{background:#e9f2ff;border-radius:10px;padding:6px 8px;color:var(--blue);font-weight:700;font-size:13px}
+    .notif .txt{font-size:14px;color:#0b2a44}
+
+    footer{text-align:center;color:var(--muted);font-size:13px;margin:18px 0 40px}
+    @media (max-width:600px){
+      .business-row{flex-direction:row}
+      .trust-score{flex-basis:100%}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>d-vsk — proactive compliance nudge</h1>
+    <p>live reminder • demo notification for ram’s furniture works</p>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <div class="notif" id="notif">
+        <div class="tag">d-vsk</div>
+        <div>
+          <div class="txt" style="font-weight:700">Reminder — gst return due in 7 days</div>
+          <div class="muted" style="margin-top:4px">Ram's Furniture Works — Tap to auto-fill & e-sign</div>
+        </div>
+      </div>
+
+      <div class="business-row">
+        <div class="logo-circle">DV</div>
+        <div class="biz-meta">
+          <h2>Ram’s Furniture Works</h2>
+          <p class="muted">Narela, Delhi • License ID: <strong>HSK-DEL-2025-FW-001</strong></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card row">
+      <div class="trust-score">
+        <div class="muted">trust score</div>
+        <div class="big" id="trust">0</div>
+        <div class="trust-desc muted">Based on documents, timeliness & approval history</div>
+      </div>
+
+      <div style="flex:1">
+        <div class="stamps">
+          <div class="stamp">GST Verified</div>
+          <div class="stamp">Fire Safety Approved</div>
+          <div class="stamp">Trade License Active</div>
+        </div>
+
+        <div class="tracking">
+          <p><strong>Status:</strong> <span id="status-text">Under Review</span></p>
+          <p><strong>Department:</strong> Municipal Corporation of Delhi — Trade License Division</p>
+          <p class="muted"><strong>Officer ID:</strong> 452 · <strong>Last updated:</strong> <span id="last-updated">12 Aug 2025, 10:30 AM</span></p>
+
+          <div class="progress" aria-hidden="true">
+            <div class="progress-bar" id="progress-bar">0% Complete</div>
+          </div>
+
+          <p class="note">Estimated approval: <strong id="eta">5 days</strong></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 8px 0;color:var(--blue)">Action</h3>
+      <p class="muted" style="margin:0 0 12px 0">Auto-fill the GST form and e-sign using D-VSK. This opens your D-VSK demo (prefilled example).</p>
+
+      <div class="cta">
+        <!-- change the href below to your prototype link or a prefill link -->
+        <a class="btn" id="action-btn" href="https://jaskiratmiglani07.github.io/dvsk-demo/" target="_blank" rel="noopener">auto-fill & e-sign</a>
+        <a class="btn-ghost" href="#" id="view-track" onclick="alert('This demo page is illustrative. Visit the main portal for live tracking.')">view tracking</a>
+      </div>
+
+      <p class="note">Note: This demo is illustrative — in a live pilot, the link would open a secure pre-filled application in D-VSK using your account.</p>
+    </div>
+
+  </main>
+
+  <footer>
+    D-VSK • replacing queues with clicks — demo only
+  </footer>
+
+  <script>
+    // animate trust score (0 -> 82)
+    (function(){
+      const target = 82;
+      const el = document.getElementById('trust');
+      let v = 0;
+      const iv = setInterval(()=>{
+        v++;
+        el.textContent = v;
+        if(v>=target) clearInterval(iv);
+      }, 18);
+    })();
+
+    // animate progress bar to 70%
+    (function(){
+      const bar = document.getElementById('progress-bar');
+      const status = document.getElementById('status-text');
+      const eta = document.getElementById('eta');
+      setTimeout(()=>{
+        bar.style.width = '70%';
+        bar.textContent = '70% Complete';
+      }, 600);
+
+      // small staged updates to feel "live"
+      setTimeout(()=> { status.textContent = 'Under Review — Initial verification done.' }, 1200);
+      setTimeout(()=> { document.getElementById('last-updated').textContent = new Date().toLocaleString(); }, 1500);
+    })();
+
+    // optional: if user clicks action-btn, show a subtle animation then open link
+    document.getElementById('action-btn').addEventListener('click', function(e){
+      // we allow the click to open the link — but add a small visual cue (no delay)
+      this.style.transform = 'translateY(1px)';
+      setTimeout(()=> this.style.transform = '', 120);
+    });
+  </script>
+</body>
+</html>
